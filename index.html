@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Residência — Questões</title>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#111827" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Residência — Questões</h1>
+    <p class="sub">Treino inteligente + revisão espaçada (MVP)</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Começar</h2>
+
+      <div class="grid">
+        <button id="btnDaily" class="btn primary">Treino do dia (10)</button>
+        <button id="btnReviews" class="btn">Revisões de hoje</button>
+        <button id="btnErrors" class="btn">Caderno de erros</button>
+      </div>
+
+      <hr class="sep"/>
+
+      <div class="row">
+        <div class="field">
+          <label for="systemSelect">Sistema/Especialidade (J)</label>
+          <select id="systemSelect">
+            <option value="">Carregando...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="scenarioSelect">Cenário (K)</label>
+          <select id="scenarioSelect">
+            <option value="">Carregando...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <button id="btnBySystem" class="btn">Estudar por Sistema (10)</button>
+        <button id="btnByScenario" class="btn">Estudar por Cenário (10)</button>
+        <button id="btnByBoth" class="btn">Sistema + Cenário (10)</button>
+      </div>
+
+      <p class="hint" id="metaStatus">Conectando na planilha…</p>
+    </section>
+
+    <section class="card">
+      <h2>Status do seu banco</h2>
+      <div class="stats">
+        <div><span class="k">Total</span><span id="statTotal" class="v">—</span></div>
+        <div><span class="k">Sistemas</span><span id="statSystems" class="v">—</span></div>
+        <div><span class="k">Cenários</span><span id="statScenarios" class="v">—</span></div>
+      </div>
+      <p class="hint">O progresso fica salvo neste dispositivo (MVP, sem login).</p>
+    </section>
+  </main>
+
+  <script src="app_v3.js?v=3"></script>
+</body>
+</html>

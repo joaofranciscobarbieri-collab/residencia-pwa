@@ -1,0 +1,281 @@
+:root{
+  /* Fundo geral e cards */
+  --bg:#0b1020;
+  --card:#111a2e;         /* um pouco mais claro que antes */
+  --text:#e5e7eb;
+  --muted:#b6c0d1;        /* mais claro para leitura */
+  --line:#24314b;         /* bordas mais visíveis */
+
+  /* Feedback */
+  --good:#22c55e;
+  --bad:#ef4444;
+
+  /* Botões */
+  --btn:#18233a;
+  --btn2:#2f6df6;
+
+  /* Alternativas (mais contraste) */
+  --choice-bg:#172545;
+  --choice-hover:#1c2e55;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Arial;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.topbar{
+  padding:18px 18px 10px;
+  border-bottom:1px solid var(--line);
+}
+
+h1{margin:0;font-size:20px}
+.sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+.container{max-width:920px;margin:0 auto;padding:18px}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:14px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:10px;
+  margin-top:10px;
+}
+
+.row{display:flex;gap:12px;flex-wrap:wrap}
+
+.rowBetween{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.field{flex:1;min-width:220px}
+
+label{display:block;color:var(--muted);font-size:12px;margin:6px 0}
+
+select{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#0f1933;
+  color:var(--text);
+  outline:none;
+}
+
+select:focus{
+  border-color:#3b82f6;
+}
+
+.btn{
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--btn);
+  color:var(--text);
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+}
+
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+
+.btn.primary{
+  background:var(--btn2);
+  border-color:#1f56d6;
+}
+
+.btn.small{padding:8px 10px;font-size:12px}
+.btn.link{background:transparent}
+
+.sep{border:none;border-top:1px solid var(--line);margin:14px 0}
+
+.hint{color:var(--muted);font-size:12px;margin:10px 0 0}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:12px;
+}
+
+.stats .k{display:block;color:var(--muted);font-size:12px}
+.stats .v{display:block;font-size:18px;margin-top:6px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+
+.chip{
+  font-size:12px;
+  color:var(--muted);
+  border:1px solid var(--line);
+  padding:6px 10px;
+  border-radius:999px;
+  background:#0f1933;
+}
+
+.progress{color:var(--muted);font-size:12px}
+
+/* ===== QUESTÃO ===== */
+.qstem{
+  margin:14px 0 10px;
+  font-size:18px;
+  line-height:1.35;
+}
+
+/* ===== ALTERNATIVAS (mais legível) ===== */
+.choices{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:10px;
+}
+
+.choice{
+  padding:14px 14px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--choice-bg);
+  cursor:pointer;
+
+  /* CONTRASTE */
+  color:var(--text);
+  text-align:left;
+
+  /* deixa o botão “limpo” */
+  width:100%;
+}
+
+.choice:hover{
+  border-color:#3b82f6;
+  background:var(--choice-hover);
+}
+
+.choice:disabled{
+  cursor:default;
+  opacity:0.95;
+}
+
+.choice.correct{
+  border-color:rgba(34,197,94,.9);
+  box-shadow:0 0 0 1px rgba(34,197,94,.25) inset;
+}
+
+.choice.wrong{
+  border-color:rgba(239,68,68,.9);
+  box-shadow:0 0 0 1px rgba(239,68,68,.25) inset;
+}
+
+.choice .k{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.choice .t{
+  display:block;
+  margin-top:6px;
+  color:var(--text);
+  font-size:15px;
+  line-height:1.35;
+}
+
+/* ===== PÓS-RESPOSTA ===== */
+.afterAnswer{margin-top:14px}
+.hidden{display:none}
+
+.feedback{
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#0f1933;
+  color:var(--text);
+}
+
+.feedback.good{border-color:rgba(34,197,94,.8)}
+.feedback.bad{border-color:rgba(239,68,68,.8)}
+
+.certainty{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+
+.learn{margin-top:10px}
+.learn p{margin:8px 0}
+.learn .k{color:var(--muted)}
+
+/* ===== LISTAS (resultado) ===== */
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin:10px 0 14px;
+}
+
+.item{
+  padding:12px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#0f1933;
+  color:var(--text);
+}
+
+/* ===== Melhorias de alternativas ===== */
+.choice{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:16px;
+  background:#1a2a4a;              /* mais claro */
+  border:1px solid #2b3d63;
+  color: var(--text) !important;   /* força texto claro mesmo em button */
+}
+
+.choice:hover{
+  background:#22365f;
+  border-color:#3b82f6;
+}
+
+.choice .k{
+  flex:0 0 auto;
+  color:#e5e7eb;
+  background:#0f1933;
+  border:1px solid #2b3d63;
+  padding:4px 10px;
+  border-radius:999px;
+  font-weight:600;
+  font-size:12px;
+  line-height:1.1;
+}
+
+.choice .t{
+  flex:1 1 auto;
+  color: var(--text) !important;
+  font-size:16px;
+  line-height:1.35;
+  margin-top:0; /* remove o 'pulo' */
+}
+
+/* deixa o foco/teclado bonito */
+.choice:focus{
+  outline:2px solid #3b82f6;
+  outline-offset:2px;
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="rowBetween">
+      <div>
+        <h1 id="quizTitle">Quiz</h1>
+        <p class="sub" id="quizSubtitle">Carregando…</p>
+      </div>
+      <a id="homeLink" class="btn link" href="index.html">Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="rowBetween">
+        <div class="chips">
+          <span class="chip" id="chipSystem">Sistema: —</span>
+          <span class="chip" id="chipScenario">Cenário: —</span>
+        </div>
+        <div class="progress" id="progressText">0/10</div>
+      </div>
+
+      <h2 class="qstem" id="qStem">—</h2>
+
+      <div id="choices" class="choices"></div>
+
+      <div id="afterAnswer" class="afterAnswer hidden">
+        <div id="feedback" class="feedback"></div>
+
+        <div class="certainty">
+          <span class="k">Nível de certeza:</span>
+          <button class="btn small" data-certainty="low">Baixa</button>
+          <button class="btn small" data-certainty="mid">Média</button>
+          <button class="btn small" data-certainty="high">Alta</button>
+        </div>
+
+        <div class="grid">
+          <button id="btnNext" class="btn primary">Próxima</button>
+          <button id="btnStar" class="btn">Marcar</button>
+        </div>
+
+        <hr class="sep"/>
+
+        <details open>
+          <summary><strong>Quadro clínico</strong></summary>
+          <div class="learn">
+            <p><span class="k">Diagnóstico:</span> <span id="lDiagnosis">—</span></p>
+            <p><span class="k">Apresentação:</span> <span id="lPresentation">—</span></p>
+            <p><span class="k">Diferenciais:</span> <span id="lDifferentials">—</span></p>
+            <p><span class="k">Red flags:</span> <span id="lRedFlags">—</span></p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Manejo</strong></summary>
+          <div class="learn">
+            <p><span class="k">Exame inicial:</span> <span id="lInitialExam">—</span></p>
+            <p><span class="k">1ª conduta:</span> <span id="lFirstLine">—</span></p>
+            <p><span class="k">2ª linha:</span> <span id="lSecondLine">—</span></p>
+            <p><span class="k">Internação/encaminhamento:</span> <span id="lAdmission">—</span></p>
+          </div>
+        </details>
+
+        <details>
+          <summary><strong>Fonte</strong></summary>
+          <div class="learn">
+            <p><span class="k">Diretriz:</span> <span id="lGuideline">—</span></p>
+          </div>
+        </details>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="app_v3.js?v=3"></script>
+</body>
+</html>

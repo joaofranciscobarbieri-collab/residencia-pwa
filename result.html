@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resultado</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="rowBetween">
+      <div>
+        <h1>Resultado</h1>
+        <p class="sub" id="resSubtitle">—</p>
+      </div>
+      <a id="homeLink" class="btn link" href="index.html">Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="stats">
+        <div><span class="k">Acertos</span><span id="resHits" class="v">—</span></div>
+        <div><span class="k">Erros</span><span id="resMiss" class="v">—</span></div>
+        <div><span class="k">% Acerto</span><span id="resPct" class="v">—</span></div>
+      </div>
+
+      <hr class="sep"/>
+
+      <h2>Erradas / para revisar</h2>
+      <div id="resList" class="list"></div>
+
+      <div class="grid">
+        <a id="btnReviewWrong" class="btn primary" href="quiz.html?mode=wrong">Rever erradas (10)</a>
+        <a class="btn" href="quiz.html?mode=daily">+10 (Treino do dia)</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="app_v3.js?v=3"></script>
+</body>
+</html>
