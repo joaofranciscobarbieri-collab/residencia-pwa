@@ -152,6 +152,26 @@ function pickTen(items, mode) {
   const now = Date.now();
   const avoidMs = daysToMs(AVOID_REPEAT_DAYS);
 
+  // =====================================================
+  // TREINO DO DIA
+  // Sorteio totalmente aleatório de toda a base.
+  // Não considera erros, acertos, revisões ou última vez vista.
+  // =====================================================
+  if (mode === "daily") {
+    const randomPool = [...items];
+
+    // Fisher-Yates: embaralhamento realmente uniforme
+    shuffleInPlace(randomPool);
+
+    // Até 10 questões, sem repetição dentro do mesmo bloco
+    return randomPool.slice(0, 10);
+  }
+
+  // =====================================================
+  // REVISÕES
+  // Mantém a lógica de revisão espaçada.
+  // =====================================================
+
   const due = items.filter((q) => {
     const p = progress[q.id];
     return p && p.nextReviewAt && p.nextReviewAt <= now;
@@ -164,35 +184,74 @@ function pickTen(items, mode) {
 
   const fresh = items.filter((q) => {
     const p = progress[q.id];
-    if (!p || !p.lastSeenAt) return true;
+
+    if (!p || !p.lastSeenAt) {
+      return true;
+    }
+
     return now - p.lastSeenAt > avoidMs;
   });
 
+  // Embaralha também os grupos para não favorecer
+  // a ordem das linhas da planilha
+  shuffleInPlace(due);
+  shuffleInPlace(wrong);
+  shuffleInPlace(fresh);
+
   const picked = [];
-  const pushUnique = (arr) => {
+
+  function pushUnique(arr) {
     for (const q of arr) {
       if (picked.length >= 10) break;
-      if (!picked.some((x) => x.id === q.id)) picked.push(q);
-    }
-  };
 
-  if (mode === "reviews") {
-    pushUnique(due);
-    if (picked.length < 10) pushUnique(wrong);
-    if (picked.length < 10) pushUnique(fresh);
-  } else if (mode === "wrong") {
-    pushUnique(wrong);
-    if (picked.length < 10) pushUnique(due);
-    if (picked.length < 10) pushUnique(fresh);
-  } else {
-    // daily / filter
-    pushUnique(due);
-    if (picked.length < 10) pushUnique(wrong);
-    if (picked.length < 10) pushUnique(fresh);
+      if (!picked.some((x) => x.id === q.id)) {
+        picked.push(q);
+      }
+    }
   }
 
+  // Revisões programadas
+  if (mode === "reviews") {
+    pushUnique(due);
+
+    if (picked.length < 10) {
+      pushUnique(wrong);
+    }
+
+    if (picked.length < 10) {
+      pushUnique(fresh);
+    }
+  }
+
+  // Caderno de erros
+  else if (mode === "wrong") {
+    pushUnique(wrong);
+
+    if (picked.length < 10) {
+      pushUnique(due);
+    }
+
+    if (picked.length < 10) {
+      pushUnique(fresh);
+    }
+  }
+
+  // Estudo por Sistema / Cenário
+  else if (mode === "filter") {
+    // Como a API já filtrou o pool,
+    // basta sortear aleatoriamente dentro do filtro.
+    const randomPool = [...items];
+    shuffleInPlace(randomPool);
+
+    return randomPool.slice(0, 10);
+  }
+
+  // Segurança caso apareça algum modo desconhecido
   if (picked.length < 10) {
-    const remaining = items.filter((q) => !picked.some((x) => x.id === q.id));
+    const remaining = items.filter(
+      (q) => !picked.some((x) => x.id === q.id)
+    );
+
     shuffleInPlace(remaining);
     pushUnique(remaining);
   }
